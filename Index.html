@@ -1,0 +1,2277 @@
+I will provide the complete index.html code directly in this response so you can use Copy response to copy the entire file.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Number Drop Merge</title>
+<script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+<link href="[https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap)" rel="stylesheet">
+<style>
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+-webkit-user-select: none;
+}
+body {
+font-family: 'Inter', sans-serif;
+background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 60%, #020617 100%);
+color: #f8fafc;
+min-height: 100vh;
+overflow-x: hidden;
+touch-action: manipulation;
+padding-bottom: 5.5rem;
+}
+.arcade-panel {
+background: rgba(15, 23, 42, 0.85);
+border: 1px solid rgba(148, 163, 184, 0.18);
+box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(12px);
+}
+.game-box {
+background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%);
+border: 3px solid #334155;
+border-top: 2px dashed rgba(248, 113, 113, 0.25);
+border-radius: 1.25rem;
+box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.6), 0 12px 35px rgba(0, 0, 0, 0.5);
+aspect-ratio: 420 / 560;
+}
+.stat-pill {
+background: rgba(30, 41, 59, 0.9);
+border: 1px solid rgba(148, 163, 184, 0.2);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.btn-icon {
+background: rgba(30, 41, 59, 0.95);
+border: 1px solid rgba(148, 163, 184, 0.25);
+box-shadow: 0 3px 0 #0f172a;
+transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-icon:hover {
+background: rgba(51, 65, 85, 0.95);
+border-color: rgba(148, 163, 184, 0.45);
+}
+.btn-icon:active {
+transform: translateY(2px);
+box-shadow: 0 1px 0 #0f172a;
+}
+.btn-booster {
+background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+border: 2px solid #334155;
+box-shadow: 0 4px 0 #020617;
+transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.btn-booster:hover:not(:disabled) {
+border-color: #64748b;
+background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+}
+.btn-booster:active:not(:disabled) {
+transform: translateY(2px);
+box-shadow: 0 2px 0 #020617;
+}
+.btn-booster.active {
+background: linear-gradient(180deg, #422006 0%, #713f12 100%);
+border-color: #facc15;
+box-shadow: 0 4px 0 #854d0e, 0 0 18px rgba(250, 204, 21, 0.4);
+transform: translateY(-1px);
+}
+.btn-booster:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+}
+.btn-primary {
+background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+border: 1px solid #60a5fa;
+box-shadow: 0 4px 0 #1d4ed8, 0 8px 20px rgba(37, 99, 235, 0.35);
+transition: transform 0.1s ease, filter 0.15s ease;
+}
+.btn-primary:hover {
+filter: brightness(1.08);
+}
+.btn-primary:active {
+transform: translateY(2px);
+box-shadow: 0 2px 0 #1d4ed8;
+}
+.mode-pill {
+background: rgba(15, 23, 42, 0.75);
+border: 1px solid rgba(148, 163, 184, 0.2);
+color: #cbd5e1;
+transition: all 0.15s ease;
+}
+.mode-pill.active {
+background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+border-color: #93c5fd;
+color: #ffffff;
+box-shadow: 0 3px 12px rgba(37, 99, 235, 0.35);
+}
+@keyframes pulseDanger {
+0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+50% { opacity: 0.72; transform: translateX(-50%) scale(1.04); }
+}
+.danger-active {
+animation: pulseDanger 0.65s infinite ease-in-out;
+}
+.evo-item {
+transition: transform 0.15s ease;
+}
+.evo-item:hover {
+transform: scale(1.18);
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+</style>
+</head>
+<body class="flex flex-col items-center justify-center py-4 px-3 sm:py-6">
+<!-- Main Game Container -->
+<main id="mainContainer" class="w-full max-w-[460px] flex flex-col items-center transition-all duration-200">
+<!-- Header & Score Bar -->
+<header class="w-full arcade-panel rounded-2xl p-3 sm:p-4 mb-3">
+<div class="flex items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-black text-white text-sm shadow-lg">
+2048
+</div>
+<div>
+<h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white">
+Number Drop Merge
+</h1>
+<p id="headerSubtitle" class="text-[11px] font-medium text-slate-400 mt-0.5">1P Single Player • Reach 2048</p>
+<button id="christmasGreeting" type="button" class="hidden text-[11px] font-black text-emerald-300 hover:text-amber-300 mt-0.5 cursor-pointer transition-colors" title="Click for a Christmas present!">🎄 Mergy Christmas! 🎅</button>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button id="zoomOutBtn" class="btn-icon w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" title="Zoom Out" aria-label="Zoom Out">
+−
+</button>
+<span id="zoomLabel" class="text-[11px] font-extrabold text-slate-300 min-w-[38px] text-center">100%</span>
+<button id="zoomInBtn" class="btn-icon w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" title="Zoom In" aria-label="Zoom In">
++
+</button>
+<button id="wheelBtn" class="btn-icon px-2.5 h-9 rounded-xl flex items-center justify-center gap-1 text-xs font-bold cursor-pointer relative" title="Lucky Wheel" aria-label="Lucky Wheel">
+<span>🛞</span>
+<span id="wheelSpinsBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black leading-none">1</span>
+</button>
+<button id="historyBtn" class="btn-icon px-2.5 h-9 rounded-xl flex items-center justify-center gap-1 text-xs font-bold cursor-pointer" title="Game History (2-Year Cycle)" aria-label="Game History">
+<span>📜</span>
+<span class="hidden sm:inline">History</span>
+</button>
+<button id="howToPlayBtn" class="btn-icon w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black cursor-pointer" title="How to Play" aria-label="How to Play">
+❓
+</button>
+<button id="modeSetupBtn" class="btn-icon px-2.5 h-9 rounded-xl flex items-center justify-center text-xs font-bold cursor-pointer" title="Mode & Players" aria-label="Mode & Players">
+👥 Mode
+</button>
+<button id="muteBtn" class="btn-icon w-9 h-9 rounded-xl flex items-center justify-center text-base cursor-pointer" title="Toggle Sound" aria-label="Toggle Sound">
+🔊
+</button>
+<button id="quickRestartBtn" class="btn-icon w-9 h-9 rounded-xl flex items-center justify-center text-base cursor-pointer" title="Restart Game" aria-label="Restart Game">
+↻
+</button>
+</div>
+</div>
+<!-- Single-Player Score Bar -->
+<div id="singleStatsBar" class="grid grid-cols-3 gap-2">
+<!-- Score -->
+<div class="stat-pill rounded-xl px-2.5 py-2 text-center">
+<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Score</div>
+<div id="scoreEl" class="text-lg sm:text-xl font-black text-white leading-tight mt-0.5">0</div>
+</div>
+<!-- Best -->
+<div class="stat-pill rounded-xl px-2.5 py-2 text-center">
+<div class="text-[10px] font-bold uppercase tracking-wider text-amber-400/90">Best</div>
+<div id="highScoreEl" class="text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5">0</div>
+</div>
+<!-- Next Ball -->
+<div class="stat-pill rounded-xl px-2.5 py-1.5 flex flex-col items-center justify-center">
+<div class="text-[10px] font-bold uppercase tracking-wider text-sky-400/90">Next</div>
+<canvas id="nextCanvas" width="44" height="44" class="w-9 h-9 mt-0.5"></canvas>
+</div>
+</div>
+<!-- Multiplayer Turn & Next Preview Bar -->
+<div id="multiStatsBar" class="hidden flex items-center justify-between gap-2">
+<div class="stat-pill rounded-xl px-3 py-2 flex-1">
+<div class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Active Turn</div>
+<div id="activePlayerLabel" class="text-sm sm:text-base font-black text-white truncate">Player 1</div>
+</div>
+<div class="stat-pill rounded-xl px-3 py-2 text-center">
+<div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Goal</div>
+<div class="text-sm sm:text-base font-black text-amber-300">2048</div>
+</div>
+<div class="stat-pill rounded-xl px-2.5 py-1.5 flex flex-col items-center justify-center">
+<div class="text-[10px] font-bold uppercase tracking-wider text-sky-400/90">Next</div>
+<canvas id="multiNextCanvas" width="44" height="44" class="w-8 h-8 mt-0.5"></canvas>
+</div>
+</div>
+</header>
+<!-- Game Board Wrapper -->
+<section class="w-full relative">
+<!-- Single-player board -->
+<div id="singleBoardContainer" class="w-full">
+<div id="boardWrapper" class="relative w-full game-box overflow-hidden cursor-crosshair">
+<!-- Danger Warning Banner -->
+<div id="dangerBanner" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 bg-rose-600 text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow-lg z-20 pointer-events-none whitespace-nowrap danger-active">
+⚠️ Too High! <span id="dangerTimerText">3.0</span>s
+</div>
+<!-- Booster Mode Prompt Banner -->
+<div id="boosterPrompt" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 bg-slate-950/90 text-amber-200 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xl z-20 pointer-events-none whitespace-nowrap border-2 border-amber-400">
+Select a block
+</div>
+<!-- Main Physics Canvas -->
+<canvas id="gameCanvas" class="w-full h-full block"></canvas>
+<!-- Game Over Overlay -->
+<div id="gameOverOverlay" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center">
+<div class="arcade-panel rounded-3xl p-6 w-full max-w-[300px] border border-slate-700">
+<div id="gameOverIcon" class="text-4xl mb-2">💥</div>
+<h2 id="gameOverTitle" class="text-2xl font-black text-white tracking-tight">Game Over</h2>
+<p id="gameOverSubtitle" class="text-xs text-slate-400 mt-1 mb-5">The stack crossed the danger line!</p>
+<div class="grid grid-cols-2 gap-2.5 mb-5">
+<div class="stat-pill rounded-xl p-2.5">
+<div class="text-[10px] font-bold uppercase text-slate-400">Score</div>
+<div id="finalScore" class="text-xl font-black text-white">0</div>
+</div>
+<div class="stat-pill rounded-xl p-2.5">
+<div class="text-[10px] font-bold uppercase text-amber-400">Best</div>
+<div id="finalHighScore" class="text-xl font-black text-amber-300">0</div>
+</div>
+</div>
+<button id="restartBtn" class="btn-primary w-full py-3 rounded-2xl text-white font-extrabold text-sm tracking-wide cursor-pointer">
+Play Again
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Multiplayer grids container -->
+<div id="multiBoardContainer" class="hidden w-full">
+<div id="multiGridsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
+<!-- Populated dynamically via JS -->
+</div>
+</div>
+<!-- Mobile / Desktop Control Hint -->
+<p id="controlHint" class="text-[11px] font-medium text-slate-400 mt-2 text-center">
+Drag or move to aim • Release or click to drop
+</p>
+<!-- Interactive Booster Bar (Single-Player) -->
+<div id="singleBoosterBar" class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+<button id="boosterSwapBtn" class="btn-booster relative flex items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-slate-100 font-bold text-xs cursor-pointer" title="Swap positions of 2 selected blocks">
+<span class="text-sm sm:text-base leading-none">🔄</span>
+<span>Swap</span>
+<span id="swapCount" class="absolute -top-2 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-blue-500 text-white text-[11px] font-extrabold flex items-center justify-center border-2 border-slate-900 shadow">3</span>
+</button>
+<button id="boosterHammerBtn" class="btn-booster relative flex items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-slate-100 font-bold text-xs cursor-pointer" title="Smash and remove a selected block">
+<span class="text-sm sm:text-base leading-none">🔨</span>
+<span>Hammer</span>
+<span id="hammerCount" class="absolute -top-2 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold flex items-center justify-center border-2 border-slate-900 shadow">3</span>
+</button>
+<button id="boosterDoubleBtn" class="btn-booster relative flex items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-slate-100 font-bold text-xs cursor-pointer" title="Double the number of a selected block">
+<span class="text-sm sm:text-base leading-none">✖️2️⃣</span>
+<span>Double</span>
+<span id="doubleCount" class="absolute -top-2 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-amber-500 text-white text-[11px] font-extrabold flex items-center justify-center border-2 border-slate-900 shadow">3</span>
+</button>
+<button id="boosterAutoBtn" class="btn-booster relative flex items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-slate-100 font-bold text-xs cursor-pointer" title="Automatically merge a matching pair anywhere on the board">
+<span class="text-sm sm:text-base leading-none">2️⃣➖2️⃣</span>
+<span>Auto</span>
+<span id="autoCount" class="absolute -top-2 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold flex items-center justify-center border-2 border-slate-900 shadow">3</span>
+</button>
+</div>
+</section>
+<!-- Horizontal Progression Legend -->
+<footer class="w-full arcade-panel rounded-2xl px-3 py-2.5 mt-3">
+<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 text-center">
+Merge Progression (256+ rewards +1 random booster)
+</div>
+<div id="evolutionLegend" class="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1">
+<!-- Populated dynamically via JS -->
+</div>
+</footer>
+</main>
+<!-- Booster Unavailable Popup Modal -->
+<div id="boosterPopupModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+<div class="arcade-panel rounded-3xl p-5 w-full max-w-[320px] text-center border border-rose-500/40">
+<div class="text-3xl mb-2">🚫</div>
+<h3 class="text-lg font-black text-white">Booster Unavailable</h3>
+<p id="boosterPopupMessage" class="text-xs text-slate-300 mt-1.5 mb-4">You can’t use these boosters.</p>
+<button id="closeBoosterPopupBtn" class="btn-primary w-full py-2.5 rounded-xl text-white font-extrabold text-xs cursor-pointer">
+OK
+</button>
+</div>
+</div>
+<!-- Mode & Players Setup Modal -->
+<div id="modeModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<div class="arcade-panel rounded-3xl p-5 w-full max-w-[380px] border border-slate-700">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-black text-white">Game Mode & Players</h2>
+<button id="closeModeModalBtn" class="btn-icon w-8 h-8 rounded-lg text-xs font-bold cursor-pointer">✕</button>
+</div>
+<!-- Single vs Multiplayer Toggle -->
+<div class="grid grid-cols-2 gap-1.5 mb-4">
+<button id="selectSingleModeBtn" class="mode-pill active py-2.5 rounded-xl text-[11px] font-extrabold cursor-pointer">
+1P Classic
+</button>
+<button id="selectInfiniteModeBtn" class="mode-pill py-2.5 rounded-xl text-[11px] font-extrabold cursor-pointer">
+∞ Infinite
+</button>
+<button id="selectMultiModeBtn" class="mode-pill py-2.5 rounded-xl text-[11px] font-extrabold cursor-pointer">
+Multi (2–5)
+</button>
+<button id="selectMultiInfiniteModeBtn" class="mode-pill py-2.5 rounded-xl text-[11px] font-extrabold cursor-pointer">
+∞ Multi (2–5)
+</button>
+</div>
+<!-- Player Count Selector (Multiplayer) -->
+<div id="playerCountSection" class="hidden mb-4">
+<div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Number of Players</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button type="button" data-count="2" class="player-count-btn mode-pill py-2 rounded-xl text-xs font-extrabold cursor-pointer">2P</button>
+<button type="button" data-count="3" class="player-count-btn mode-pill py-2 rounded-xl text-xs font-extrabold cursor-pointer">3P</button>
+<button type="button" data-count="4" class="player-count-btn mode-pill py-2 rounded-xl text-xs font-extrabold cursor-pointer">4P</button>
+<button type="button" data-count="5" class="player-count-btn mode-pill py-2 rounded-xl text-xs font-extrabold cursor-pointer">5P</button>
+</div>
+</div>
+<!-- Player Name Inputs -->
+<div id="playerNamesSection" class="space-y-2 mb-4"></div>
+<button id="startModeBtn" class="btn-primary w-full py-3 rounded-2xl text-white font-extrabold text-sm cursor-pointer">
+Start Game
+</button>
+</div>
+</div>
+<!-- Lucky Wheel Modal -->
+<div id="wheelModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<div class="arcade-panel rounded-3xl p-5 w-full max-w-[350px] text-center border border-amber-400/40">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-lg font-black text-white">🛞 Lucky Wheel</h2>
+<button id="closeWheelModalBtn" class="btn-icon w-8 h-8 rounded-lg text-xs font-bold cursor-pointer">✕</button>
+</div>
+<p id="wheelStatusText" class="text-xs text-slate-300 mb-3">Spins left: <span id="wheelModalSpins" class="font-black text-amber-300">1</span></p>
+<div class="relative w-[240px] h-[240px] mx-auto mb-4 flex items-center justify-center">
+<!-- Pointer -->
+<div class="absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-2xl drop-shadow">🔻</div>
+<canvas id="wheelCanvas" width="240" height="240" class="w-full h-full rounded-full border-4 border-amber-400/70 shadow-2xl"></canvas>
+</div>
+<div id="wheelResultText" class="text-xs font-extrabold text-emerald-300 min-h-[18px] mb-3"></div>
+<button id="spinWheelBtn" class="btn-primary w-full py-3 rounded-2xl text-white font-extrabold text-sm cursor-pointer mb-3">
+Spin Wheel
+</button>
+<!-- Custom Wheel Editor -->
+<div class="text-left border-t border-slate-700/80 pt-3">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">Customize Wheel</span>
+<div class="flex items-center gap-1.5">
+<label for="wheelSegmentCount" class="text-[11px] font-bold text-slate-400">Segments:</label>
+<input id="wheelSegmentCount" type="number" min="2" max="10" value="5" class="w-14 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-white text-center focus:outline-none focus:border-amber-400">
+</div>
+</div>
+<div id="wheelSegmentsEditor" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+</div>
+</div>
+</div>
+<!-- Multiplayer Winner Modal -->
+<div id="winnerModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<div class="arcade-panel rounded-3xl p-6 w-full max-w-[330px] text-center border border-amber-400/50">
+<div class="text-4xl mb-2">🏆</div>
+<h2 class="text-2xl font-black text-amber-300 tracking-tight">2048 Winner!</h2>
+<p id="winnerNameText" class="text-sm font-bold text-white mt-1.5 mb-5">Player 1 reached 2048 first!</p>
+<button id="winnerRestartBtn" class="btn-primary w-full py-3 rounded-2xl text-white font-extrabold text-sm cursor-pointer">
+Play Again
+</button>
+</div>
+</div>
+<!-- Game History Modal (2-Year Cycle) -->
+<div id="historyModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<div class="arcade-panel rounded-3xl p-5 w-full max-w-[420px] border border-sky-400/40 flex flex-col max-h-[82vh]">
+<div class="flex items-center justify-between mb-2">
+<div>
+<h2 class="text-lg font-black text-white">📜 Game History</h2>
+<p id="historyCycleLabel" class="text-[11px] font-medium text-sky-300/90 mt-0.5">2-Year Period • Resets automatically</p>
+</div>
+<button id="closeHistoryModalBtn" class="btn-icon w-8 h-8 rounded-lg text-xs font-bold cursor-pointer">✕</button>
+</div>
+<!-- Summary Stats -->
+<div class="grid grid-cols-3 gap-2 mb-3">
+<div class="stat-pill rounded-xl px-2 py-2 text-center">
+<div class="text-[10px] font-bold uppercase text-slate-400">Games</div>
+<div id="histTotalGames" class="text-base font-black text-white">0</div>
+</div>
+<div class="stat-pill rounded-xl px-2 py-2 text-center">
+<div class="text-[10px] font-bold uppercase text-amber-400">Best Score</div>
+<div id="histBestScore" class="text-base font-black text-amber-300">0</div>
+</div>
+<div class="stat-pill rounded-xl px-2 py-2 text-center">
+<div class="text-[10px] font-bold uppercase text-emerald-400">Max Block</div>
+<div id="histMaxBlock" class="text-base font-black text-emerald-300">—</div>
+</div>
+</div>
+<!-- History List -->
+<div id="historyList" class="space-y-2 overflow-y-auto pr-1 flex-1 min-h-[120px] mb-3"></div>
+<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-700/80">
+<button id="clearHistoryBtn" class="btn-icon px-3 py-2 rounded-xl text-xs font-bold text-rose-300 border-rose-500/30 cursor-pointer">
+Clear History
+</button>
+<button id="closeHistoryDoneBtn" class="btn-primary px-5 py-2 rounded-xl text-xs font-extrabold text-white cursor-pointer">
+Done
+</button>
+</div>
+</div>
+</div>
+<!-- How to Play Modal -->
+<div id="howToPlayModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<div class="arcade-panel rounded-3xl p-5 w-full max-w-[420px] border border-amber-400/40 flex flex-col max-h-[82vh]">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-lg font-black text-white">❓ How to Play</h2>
+<button id="closeHowToPlayBtn" class="btn-icon w-8 h-8 rounded-lg text-xs font-bold cursor-pointer">✕</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1 text-xs text-slate-200 leading-relaxed flex-1">
+<div class="stat-pill rounded-2xl p-3">
+<div class="font-extrabold text-amber-300 mb-1">🎯 Goal & Controls</div>
+<p>Drag or move your pointer to aim, then click or tap to drop a number ball. When two balls with the <strong>same number</strong> touch, they merge into double their value (2 → 4 → 8 → ... → 2048).</p>
+</div>
+<div class="stat-pill rounded-2xl p-3">
+<div class="font-extrabold text-rose-300 mb-1">⚠️ Danger Line</div>
+<p>Don’t let the stack stay above the dashed red line at the top! If any ball sits above it for <strong>3 seconds</strong>, it’s Game Over.</p>
+</div>
+<div class="stat-pill rounded-2xl p-3">
+<div class="font-extrabold text-sky-300 mb-1">👥 Game Modes</div>
+<ul class="list-disc pl-4 space-y-1 text-slate-300">
+<li><strong>1P Classic:</strong> Reach 2048 on your own board.</li>
+<li><strong>∞ Infinite:</strong> No 2048 cap—merge as high as you can until you hit the danger line.</li>
+<li><strong>Multi (2–5):</strong> Take turns on separate boards. First to reach 2048 wins! (Name a player <em>computer</em> for an AI opponent.)</li>
+<li><strong>∞ Multi (2–5):</strong> Multiplayer with no 2048 cap.</li>
+</ul>
+</div>
+<div class="stat-pill rounded-2xl p-3">
+<div class="font-extrabold text-emerald-300 mb-1">⚡ Boosters & Lucky Wheel</div>
+<ul class="list-disc pl-4 space-y-1 text-slate-300">
+<li><strong>🔄 Swap:</strong> Trade positions of any 2 blocks.</li>
+<li><strong>🔨 Hammer:</strong> Smash and remove a block.</li>
+<li><strong>✖️2️⃣ Double:</strong> Double a block’s value.</li>
+<li><strong>2️⃣➖2️⃣ Auto:</strong> Instantly merge a matching pair.</li>
+<li><strong>🛞 Lucky Wheel:</strong> Merging <strong>256+</strong> awards +1 random booster and +1 wheel spin. You can also customize the wheel’s segments and rewards!</li>
+</ul>
+</div>
+<div class="stat-pill rounded-2xl p-3">
+<div class="font-extrabold text-purple-300 mb-1">📜 History & Zoom</div>
+<p>Every finished or restarted game is saved in <strong>Game History</strong> (automatically resets every 2 years). Use <strong>− / +</strong> in the menu bar to zoom out (down to 50%) or in (up to 150%).</p>
+</div>
+</div>
+<button id="closeHowToPlayDoneBtn" class="btn-primary w-full py-2.5 mt-4 rounded-xl text-xs font-extrabold text-white cursor-pointer">
+Got it!
+</button>
+</div>
+</div>
+<script>
+/
+* Number Drop Merge
+* 11 tiers of glossy, color-coded number balls from 2 up to 2048.
+*/
+const LOGICAL_WIDTH = 420;
+const LOGICAL_HEIGHT = 560;
+const DANGER_LINE_Y = 92;
+const GRAVITY = 1280;
+const SUBSTEPS = 6;
+const DROP_COOLDOWN = 420; // ms between drops
+const DANGER_TIMEOUT = 3.0; // seconds above danger line before Game Over
+const HIGH_SCORE_KEY = 'number_drop_merge_best_v1';
+const HISTORY_KEY = 'number_drop_merge_history_2y_v1';
+const TWO_YEARS_MS = 2 * 365 * 24 * 60 * 60 * 1000;
+const BALL_TIERS = [
+{ value: 2, radius: 18, score: 2, color: '#eee4da', light: '#f9f6f2', dark: '#d6cdc4', text: '#776e65' },
+{ value: 4, radius: 22, score: 4, color: '#ede0c8', light: '#f6eee0', dark: '#d4c6ab', text: '#776e65' },
+{ value: 8, radius: 26, score: 8, color: '#f2b179', light: '#f9cfa6', dark: '#d98f52', text: '#f9f6f2' },
+{ value: 16, radius: 30, score: 16, color: '#f59563', light: '#fab893', dark: '#d67340', text: '#f9f6f2' },
+{ value: 32, radius: 34, score: 32, color: '#f67c5f', light: '#fba28c', dark: '#d4583b', text: '#f9f6f2' },
+{ value: 64, radius: 38, score: 64, color: '#f65e3b', light: '#fa896f', dark: '#c93c1e', text: '#f9f6f2' },
+{ value: 128, radius: 42, score: 128, color: '#edcf72', light: '#f5e19e', dark: '#cfb04e', text: '#f9f6f2' },
+{ value: 256, radius: 46, score: 256, color: '#edcc61', light: '#f5de8e', dark: '#cca93d', text: '#f9f6f2' },
+{ value: 512, radius: 50, score: 512, color: '#edc850', light: '#f5da82', dark: '#c9a32c', text: '#f9f6f2' },
+{ value: 1024, radius: 54, score: 1024, color: '#edc53f', light: '#f5d773', dark: '#c79f1c', text: '#f9f6f2' },
+{ value: 2048, radius: 58, score: 2048, color: '#edc22e', light: '#f5d564', dark: '#c49b0e', text: '#f9f6f2' }
+];
+function getTierSpec(tier) {
+if (tier < BALL_TIERS.length) return BALL_TIERS[tier];
+const value = Math.pow(2, tier + 1);
+const hue = (tier * 47) % 360;
+return {
+value,
+radius: Math.min(62, 58 + (tier - 10) * 1.2),
+score: value,
+color: hsl(${hue}, 82%, 55%),
+light: hsl(${hue}, 92%, 75%),
+dark: hsl(${hue}, 78%, 35%),
+text: '#ffffff'
+};
+}
+function drawBallShape(ctx, x, y, r, tier, angle = 0, scale = 1) {
+const b = getTierSpec(tier);
+ctx.save();
+ctx.translate(x, y);
+ctx.scale(scale, scale);
+ctx.rotate(angle);
+// Soft drop shadow
+ctx.beginPath();
+ctx.arc(0, r * 0.08, r, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+ctx.fill();
+// Main radial gradient body
+const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.32, r * 0.1, 0, 0, r);
+grad.addColorStop(0, b.light);
+grad.addColorStop(0.32, b.color);
+grad.addColorStop(1, b.dark);
+ctx.beginPath();
+ctx.arc(0, 0, r, 0, Math.PI * 2);
+ctx.fillStyle = grad;
+ctx.fill();
+// Subtle crisp rim border
+ctx.lineWidth = Math.max(1.5, r * 0.065);
+ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+ctx.stroke();
+// Inner crown ring for 2048
+if (tier >= 10) {
+ctx.beginPath();
+ctx.arc(0, 0, r * 0.84, 0, Math.PI * 2);
+ctx.lineWidth = Math.max(1.5, r * 0.05);
+ctx.strokeStyle = 'rgba(255, 251, 235, 0.55)';
+ctx.stroke();
+}
+// Glossy top-left specular highlight
+ctx.save();
+ctx.rotate(-0.45);
+ctx.beginPath();
+ctx.ellipse(0, -r * 0.56, r * 0.42, r * 0.2, 0, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.38)';
+ctx.fill();
+ctx.restore();
+// Centered number typography scaled to ball radius & digit count
+const label = String(b.value);
+const fontScale = label.length === 1 ? 0.88 : label.length === 2 ? 0.74 : label.length === 3 ? 0.58 : label.length === 4 ? 0.48 : 0.38;
+let fontSize = Math.max(8, Math.round(r * fontScale));
+ctx.font = 900 ${fontSize}px 'Inter', sans-serif;
+const maxTextWidth = r * 1.62;
+const measuredWidth = ctx.measureText(label).width;
+if (measuredWidth > maxTextWidth && measuredWidth > 0) {
+fontSize = Math.max(5, Math.floor(fontSize * (maxTextWidth / measuredWidth)));
+ctx.font = 900 ${fontSize}px 'Inter', sans-serif;
+}
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillStyle = b.text;
+ctx.fillText(label, 0, r * 0.04);
+ctx.restore();
+}
+/
+* Synthesized Web Audio API sound effects (no external files required).
+*/
+class SoundFX {
+constructor() {
+this.ctx = null;
+this.muted = false;
+}
+ensureContext() {
+if (!this.ctx) {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (AudioCtx) {
+this.ctx = new AudioCtx();
+}
+}
+if (this.ctx && this.ctx.state === 'suspended') {
+this.ctx.resume().catch(() => {});
+}
+}
+playDrop() {
+if (this.muted) return;
+this.ensureContext();
+if (!this.ctx) return;
+const now = this.ctx.currentTime;
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(280, now);
+osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
+gain.gain.setValueAtTime(0.14, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now);
+osc.stop(now + 0.11);
+}
+playMerge(tier) {
+if (this.muted) return;
+this.ensureContext();
+if (!this.ctx) return;
+const now = this.ctx.currentTime;
+const baseFreq = 260 * Math.pow(1.09, tier);
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(baseFreq, now);
+osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.11);
+gain.gain.setValueAtTime(0.2, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now);
+osc.stop(now + 0.17);
+}
+playSwap() {
+if (this.muted) return;
+this.ensureContext();
+if (!this.ctx) return;
+const now = this.ctx.currentTime;
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(330, now);
+osc.frequency.exponentialRampToValueAtTime(660, now + 0.1);
+osc.frequency.exponentialRampToValueAtTime(440, now + 0.2);
+gain.gain.setValueAtTime(0.18, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now);
+osc.stop(now + 0.23);
+}
+playSmash() {
+if (this.muted) return;
+this.ensureContext();
+if (!this.ctx) return;
+const now = this.ctx.currentTime;
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(180, now);
+osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+gain.gain.setValueAtTime(0.22, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now);
+osc.stop(now + 0.19);
+}
+playDouble() {
+if (this.muted) return;
+this.ensureContext();
+if (!this.ctx) return;
+const now = this.ctx.currentTime;
+const notes = [523.25, 659.25, 783.99, 1046.5];
+notes.forEach((freq, i) => {
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(freq, now + i * 0.05);
+gain.gain.setValueAtTime(0.15, now + i * 0.05);
+gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.2);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now + i * 0.05);
+osc.stop(now + i * 0.05 + 0.21);
+});
+}
+playGameOver() {
+if (this.muted) return;
+this.ensureContext();
+if (!this.ctx) return;
+const now = this.ctx.currentTime;
+const notes = [330, 293.66, 246.94, 196];
+notes.forEach((freq, i) => {
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(freq, now + i * 0.12);
+gain.gain.setValueAtTime(0.16, now + i * 0.12);
+gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.24);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now + i * 0.12);
+osc.stop(now + i * 0.12 + 0.26);
+});
+}
+}
+/
+* Main Game Controller
+*/
+class NumberDropGame {
+constructor() {
+this.mainContainer = document.getElementById('mainContainer');
+this.headerSubtitle = document.getElementById('headerSubtitle');
+this.singleStatsBar = document.getElementById('singleStatsBar');
+this.multiStatsBar = document.getElementById('multiStatsBar');
+this.activePlayerLabel = document.getElementById('activePlayerLabel');
+this.singleBoardContainer = document.getElementById('singleBoardContainer');
+this.multiBoardContainer = document.getElementById('multiBoardContainer');
+this.multiGridsGrid = document.getElementById('multiGridsGrid');
+this.singleBoosterBar = document.getElementById('singleBoosterBar');
+this.controlHint = document.getElementById('controlHint');
+this.canvas = document.getElementById('gameCanvas');
+this.ctx = this.canvas.getContext('2d');
+this.nextCanvas = document.getElementById('nextCanvas');
+this.nextCtx = this.nextCanvas.getContext('2d');
+this.multiNextCanvas = document.getElementById('multiNextCanvas');
+this.multiNextCtx = this.multiNextCanvas.getContext('2d');
+this.sound = new SoundFX();
+this.scoreEl = document.getElementById('scoreEl');
+this.highScoreEl = document.getElementById('highScoreEl');
+this.dangerBanner = document.getElementById('dangerBanner');
+this.dangerTimerText = document.getElementById('dangerTimerText');
+this.gameOverOverlay = document.getElementById('gameOverOverlay');
+this.gameOverIcon = document.getElementById('gameOverIcon');
+this.gameOverTitle = document.getElementById('gameOverTitle');
+this.gameOverSubtitle = document.getElementById('gameOverSubtitle');
+this.finalScoreEl = document.getElementById('finalScore');
+this.finalHighScoreEl = document.getElementById('finalHighScore');
+// Booster UI & Popup
+this.boosterPrompt = document.getElementById('boosterPrompt');
+this.boosterPopupModal = document.getElementById('boosterPopupModal');
+this.boosterPopupMessage = document.getElementById('boosterPopupMessage');
+this.boosterBtns = {
+swap: document.getElementById('boosterSwapBtn'),
+hammer: document.getElementById('boosterHammerBtn'),
+double: document.getElementById('boosterDoubleBtn'),
+auto: document.getElementById('boosterAutoBtn')
+};
+this.boosterCountEls = {
+swap: document.getElementById('swapCount'),
+hammer: document.getElementById('hammerCount'),
+double: document.getElementById('doubleCount'),
+auto: document.getElementById('autoCount')
+};
+this.toastTimeout = null;
+// Mode Modal UI
+this.modeModal = document.getElementById('modeModal');
+this.playerCountSection = document.getElementById('playerCountSection');
+this.playerNamesSection = document.getElementById('playerNamesSection');
+this.wheelModal = document.getElementById('wheelModal');
+this.wheelCanvas = document.getElementById('wheelCanvas');
+this.wheelCtx = this.wheelCanvas.getContext('2d');
+this.wheelSpinsBadge = document.getElementById('wheelSpinsBadge');
+this.wheelModalSpins = document.getElementById('wheelModalSpins');
+this.wheelResultText = document.getElementById('wheelResultText');
+this.spinWheelBtn = document.getElementById('spinWheelBtn');
+this.wheelSegmentCountInput = document.getElementById('wheelSegmentCount');
+this.wheelSegmentsEditor = document.getElementById('wheelSegmentsEditor');
+this.historyModal = document.getElementById('historyModal');
+this.historyCycleLabel = document.getElementById('historyCycleLabel');
+this.histTotalGames = document.getElementById('histTotalGames');
+this.histBestScore = document.getElementById('histBestScore');
+this.histMaxBlock = document.getElementById('histMaxBlock');
+this.historyList = document.getElementById('historyList');
+this.howToPlayModal = document.getElementById('howToPlayModal');
+this.winnerModal = document.getElementById('winnerModal');
+this.winnerNameText = document.getElementById('winnerNameText');
+this.zoomLabel = document.getElementById('zoomLabel');
+this.zoomLevel = 1;
+this.historyData = this.loadHistory();
+this.wheelPalette = ['#f59e0b', '#3b82f6', '#10b981', '#ef4444', '#9333ea', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#6366f1'];
+this.wheelSegments = [
+{ label: '+1 Double', short: '+1 ✖️2️⃣', color: '#f59e0b', type: 'double', amount: 1 },
+{ label: '+1 Swap', short: '+1 🔄', color: '#3b82f6', type: 'swap', amount: 1 },
+{ label: '+1 Auto', short: '+1 2️⃣➖2️⃣', color: '#10b981', type: 'auto', amount: 1 },
+{ label: '+1 Hammer', short: '+1 🔨', color: '#ef4444', type: 'hammer', amount: 1 },
+{ label: '512 Block', short: '512', color: '#9333ea', type: 'block512', amount: 1 }
+];
+this.wheelSpins = 1;
+this.wheelAngle = 0;
+this.wheelSpinning = false;
+this.currentTier = this.randomDropTier();
+this.nextTier = this.randomDropTier();
+this.aimX = LOGICAL_WIDTH / 2;
+this.dangerTimer = 0;
+this.gameOver = false;
+this.screenShake = 0;
+this.boosters = { swap: 3, hammer: 3, double: 3, auto: 3 };
+this.mode = 'single';
+this.playerCount = 2;
+this.playerNames = ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5'];
+this.players = [];
+this.activePlayerIndex = 0;
+this.balls = [];
+this.particles = [];
+this.floatingTexts = [];
+this.nextId = 1;
+this.score = 0;
+this.highScore = this.loadHighScore();
+this.lastDropTime = 0;
+this.lastFrameTime = performance.now();
+this.activeBooster = null;
+this.swapFirstId = null;
+this.pointerDown = false;
+if (this.toastTimeout) {
+clearTimeout(this.toastTimeout);
+this.toastTimeout = null;
+}
+this.dangerBanner.classList.add('hidden');
+this.gameOverOverlay.classList.add('hidden');
+this.winnerModal.classList.add('hidden');
+this.boosterPopupModal.classList.add('hidden');
+this.wheelModal.classList.add('hidden');
+this.buildLegend();
+this.updateScoreUI();
+this.updateBoosterUI();
+this.updateWheelUI();
+this.updateZoomUI();
+this.renderNextPreview();
+this.bindEvents();
+this.startLoop();
+const now = new Date();
+const xmasEl = document.getElementById('christmasGreeting');
+if (xmasEl && now.getMonth() === 11 && now.getDate() === 25) {
+xmasEl.classList.remove('hidden');
+const giftKey = mergy_xmas_gift_${now.getFullYear()};
+xmasEl.addEventListener('click', () => {
+let claimed = false;
+try {
+claimed = localStorage.getItem(giftKey) === '1';
+} catch (_) {}
+if (claimed) {
+this.showToast('🎁 You already claimed your Christmas present today!');
+return;
+}
+const ctx = this.getActiveContext();
+const boosters = ctx ? ctx.boosters : this.boosters;
+const keys = ['swap', 'hammer', 'double', 'auto'];
+const bonus = keys[Math.floor(Math.random() * keys.length)];
+boosters[bonus] = (boosters[bonus] || 0) + 1;
+try {
+localStorage.setItem(giftKey, '1');
+} catch (_) {}
+const labels = {
+swap: '+1 Swap',
+hammer: '+1 Hammer',
+double: '+1 Double',
+auto: '+1 Auto'
+};
+this.sound.playDouble();
+this.updateBoosterUI();
+this.showToast(🎁 Mergy Christmas! You got ${labels[bonus]}!);
+});
+}
+if (this.mode === 'multi') {
+this.initMultiplayerPlayers();
+}
+}
+loadHighScore() {
+try {
+const saved = localStorage.getItem(HIGH_SCORE_KEY);
+return saved ? Math.max(0, parseInt(saved, 10) || 0) : 0;
+} catch (_) {
+return 0;
+}
+}
+saveHighScore() {
+try {
+localStorage.setItem(HIGH_SCORE_KEY, String(this.highScore));
+} catch (_) {}
+}
+loadHistory() {
+const now = Date.now();
+const fresh = () => ({ cycleStart: now, games: [] });
+try {
+const raw = localStorage.getItem(HISTORY_KEY);
+if (!raw) {
+const data = fresh();
+localStorage.setItem(HISTORY_KEY, JSON.stringify(data));
+return data;
+}
+const parsed = JSON.parse(raw);
+if (!parsed || typeof parsed.cycleStart !== 'number' || !Array.isArray(parsed.games)) {
+return fresh();
+}
+if (now - parsed.cycleStart >= TWO_YEARS_MS) {
+const resetData = fresh();
+localStorage.setItem(HISTORY_KEY, JSON.stringify(resetData));
+return resetData;
+}
+return parsed;
+} catch (_) {
+return fresh();
+}
+}
+saveHistory() {
+try {
+localStorage.setItem(HISTORY_KEY, JSON.stringify(this.historyData));
+} catch (_) {}
+}
+recordGameHistory({ mode, score, maxBlock, outcome }) {
+const now = Date.now();
+if (now - this.historyData.cycleStart >= TWO_YEARS_MS) {
+this.historyData = { cycleStart: now, games: [] };
+}
+this.historyData.games.unshift({
+date: now,
+mode,
+score,
+maxBlock,
+outcome
+});
+if (this.historyData.games.length > 200) {
+this.historyData.games.length = 200;
+}
+this.saveHistory();
+}
+getMaxBlockValue(balls) {
+if (!balls || balls.length === 0) return 0;
+let maxTier = -1;
+for (const b of balls) {
+if (b.tier > maxTier) maxTier = b.tier;
+}
+return maxTier >= 0 ? getTierSpec(maxTier).value : 0;
+}
+renderHistoryModal() {
+this.historyData = this.loadHistory();
+const start = new Date(this.historyData.cycleStart);
+const end = new Date(this.historyData.cycleStart + TWO_YEARS_MS);
+const fmt = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+if (this.historyCycleLabel) {
+this.historyCycleLabel.textContent = 2-Year Cycle: ${fmt(start)} – ${fmt(end)};
+}
+const games = this.historyData.games;
+const bestScore = games.reduce((m, g) => Math.max(m, g.score || 0), 0);
+const maxBlock = games.reduce((m, g) => Math.max(m, g.maxBlock || 0), 0);
+this.histTotalGames.textContent = games.length;
+this.histBestScore.textContent = bestScore.toLocaleString();
+this.histMaxBlock.textContent = maxBlock > 0 ? maxBlock.toLocaleString() : '—';
+this.historyList.innerHTML = '';
+if (games.length === 0) {
+const empty = document.createElement('div');
+empty.className = 'text-center text-xs text-slate-400 py-8';
+empty.textContent = 'No games recorded yet in this 2-year period. Finish a game to see it here!';
+this.historyList.appendChild(empty);
+return;
+}
+const modeLabels = {
+single: '1P Classic',
+infinite: '∞ Infinite',
+multi: 'Multiplayer',
+multiInfinite: '∞ Multi'
+};
+games.forEach((g) => {
+const row = document.createElement('div');
+row.className = 'stat-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs';
+const d = new Date(g.date);
+const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+const timeStr = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+row.innerHTML = <div class="min-w-0"> <div class="font-extrabold text-white truncate">${modeLabels[g.mode] || g.mode} • ${g.outcome}</div> <div class="text-[10px] text-slate-400">${dateStr} at ${timeStr}</div> </div> <div class="text-right shrink-0"> <div class="font-black text-amber-300">${(g.score || 0).toLocaleString()} pts</div> <div class="text-[10px] font-bold text-emerald-300">Max: ${g.maxBlock ? g.maxBlock.toLocaleString() : '—'}</div> </div>;
+this.historyList.appendChild(row);
+});
+}
+randomDropTier() {
+return Math.floor(Math.random() * 5);
+}
+updateScoreUI() {
+this.scoreEl.textContent = this.score;
+if (this.score > this.highScore) {
+this.highScore = this.score;
+this.saveHighScore();
+}
+this.highScoreEl.textContent = this.highScore;
+}
+addScore(points, x, y, color = '#ffffff') {
+this.score += points;
+this.updateScoreUI();
+this.floatingTexts.push({
+text: +${points},
+x,
+y,
+vy: -48,
+life: 0.85,
+maxLife: 0.85,
+color
+});
+}
+spawnParticles(x, y, color, count = 12) {
+for (let i = 0; i < count; i++) {
+const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+const speed = 70 + Math.random() * 190;
+const life = 0.35 + Math.random() * 0.35;
+this.particles.push({
+x,
+y,
+vx: Math.cos(angle) * speed,
+vy: Math.sin(angle) * speed - 50,
+r: 3 + Math.random() * 4.5,
+color,
+life,
+maxLife: life
+});
+}
+}
+showToast(message) {
+if (!this.boosterPrompt) return;
+this.boosterPrompt.textContent = message;
+this.boosterPrompt.classList.remove('hidden');
+if (this.toastTimeout) clearTimeout(this.toastTimeout);
+this.toastTimeout = setTimeout(() => {
+if (!this.activeBooster) {
+this.boosterPrompt.classList.add('hidden');
+}
+}, 1800);
+}
+showBoosterPopup(message) {
+this.boosterPopupMessage.textContent = message;
+this.boosterPopupModal.classList.remove('hidden');
+}
+getMinZoom() {
+const baseMin = 0.5;
+if (!this.mainContainer) return baseMin;
+const prevTransform = this.mainContainer.style.transform;
+this.mainContainer.style.transform = '';
+const rect = this.mainContainer.getBoundingClientRect();
+this.mainContainer.style.transform = prevTransform;
+if (!rect.height) return baseMin;
+const bottomClearance = 96;
+const availableHeight = Math.max(240, window.innerHeight - 32 - bottomClearance);
+const fitZoom = availableHeight / rect.height;
+return Math.max(baseMin, Math.min(1, Number(fitZoom.toFixed(2))));
+}
+setZoom(nextZoom) {
+const minZoom = 0.5;
+const maxZoom = 1.5;
+this.zoomLevel = Math.max(minZoom, Math.min(maxZoom, Number(nextZoom.toFixed(2))));
+this.updateZoomUI();
+}
+updateZoomUI() {
+if (this.zoomLabel) {
+this.zoomLabel.textContent = ${Math.round(this.zoomLevel * 100)}%;
+}
+if (this.mainContainer) {
+this.mainContainer.style.transformOrigin = 'top center';
+this.mainContainer.style.transition = 'transform 0.14s ease-out';
+this.mainContainer.style.transform = this.zoomLevel === 1 ? '' : scale(${this.zoomLevel});
+}
+const targets = [this.singleBoardContainer, this.multiBoardContainer];
+targets.forEach((el) => {
+if (!el) return;
+el.style.transformOrigin = '';
+el.style.transition = '';
+el.style.transform = '';
+});
+}
+getActiveContext() {
+if (this.mode === 'multi' || this.mode === 'multiInfinite') {
+const p = this.players[this.activePlayerIndex];
+if (!p || p.eliminated) return null;
+return { player: p, balls: p.balls, boosters: p.boosters, isMulti: true };
+}
+return { player: null, balls: this.balls, boosters: this.boosters, isMulti: false };
+}
+isInfiniteMode() {
+return this.mode === 'infinite' || this.mode === 'multiInfinite';
+}
+isMultiMode() {
+return this.mode === 'multi' || this.mode === 'multiInfinite';
+}
+buildLegend(maxTier = BALL_TIERS.length - 1) {
+const legend = document.getElementById('evolutionLegend');
+if (!legend) return;
+legend.innerHTML = '';
+const isInf = this.isInfiniteMode();
+const displayMax = isInf ? Math.max(BALL_TIERS.length + 3, maxTier + 2) : BALL_TIERS.length - 1;
+for (let t = 0; t <= displayMax; t++) {
+const spec = getTierSpec(t);
+const item = document.createElement('div');
+item.className = 'evo-item shrink-0 min-w-[36px] h-9 px-1.5 rounded-full flex items-center justify-center font-black text-[10px] shadow';
+item.style.background = radial-gradient(circle at 30% 30%, ${spec.light}, ${spec.color} 45%, ${spec.dark});
+item.style.color = spec.text;
+item.textContent = spec.value;
+legend.appendChild(item);
+}
+if (isInf) {
+const inf = document.createElement('div');
+inf.className = 'evo-item shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-black text-base shadow bg-slate-800 text-amber-300 border border-amber-400/50';
+inf.textContent = '∞';
+legend.appendChild(inf);
+}
+this.legendMaxTier = displayMax;
+}
+updateBoosterUI() {
+const ctx = this.getActiveContext();
+const counts = ctx ? ctx.boosters : this.boosters;
+['swap', 'hammer', 'double', 'auto'].forEach((key) => {
+if (this.boosterCountEls[key]) {
+this.boosterCountEls[key].textContent = counts[key];
+}
+const btn = this.boosterBtns[key];
+if (btn) {
+btn.classList.toggle('active', this.activeBooster === key);
+}
+});
+if (this.activeBooster) {
+const labels = {
+swap: this.swapFirstId ? 'Select second block to swap' : 'Select first block to swap',
+hammer: 'Select a block to smash',
+double: 'Select a block to double (under 2048)'
+};
+this.boosterPrompt.textContent = labels[this.activeBooster] || 'Select a block';
+this.boosterPrompt.classList.remove('hidden');
+} else if (!this.toastTimeout) {
+this.boosterPrompt.classList.add('hidden');
+}
+if (this.mode === 'multi' || this.mode === 'multiInfinite') {
+this.renderMultiplayerBoosterBars();
+}
+}
+toggleBooster(type) {
+if (this.gameOver) return;
+const ctx = this.getActiveContext();
+if (!ctx) return;
+if (ctx.isMulti && ctx.player.isComputer) return;
+if (this.activeBooster === type) {
+this.activeBooster = null;
+this.swapFirstId = null;
+this.updateBoosterUI();
+return;
+}
+if (ctx.boosters[type] <= 0) {
+this.showBoosterPopup('You can’t use these boosters (0 charges left).');
+return;
+}
+const balls = ctx.balls;
+if (type === 'hammer' && balls.length === 0) {
+this.showBoosterPopup('You can’t use Hammer when there are no blocks on the grid.');
+return;
+}
+if (type === 'double') {
+const eligible = this.isInfiniteMode()
+? balls
+: balls.filter(b => b.tier < BALL_TIERS.length - 1);
+if (eligible.length === 0) {
+this.showBoosterPopup(
+this.isInfiniteMode()
+? 'You can’t use Double when there are no blocks on the grid.'
+: 'You can’t use Double when there are no blocks below 2048.'
+);
+return;
+}
+}
+if (type === 'swap') {
+const uniqueTiers = new Set(balls.map(b => b.tier));
+if (balls.length < 2 || uniqueTiers.size < 2) {
+this.showBoosterPopup('You can’t use Swap with fewer than 2 different blocks on the grid.');
+return;
+}
+}
+if (type === 'auto') {
+this.useAutoMerge(ctx);
+return;
+}
+this.activeBooster = type;
+this.swapFirstId = null;
+this.updateBoosterUI();
+}
+useAutoMerge(ctx) {
+const { balls, boosters, player, isMulti } = ctx;
+const byTier = new Map();
+for (const b of balls) {
+if (!this.isInfiniteMode() && b.tier >= BALL_TIERS.length - 1) continue;
+if (!byTier.has(b.tier)) byTier.set(b.tier, []);
+byTier.get(b.tier).push(b);
+}
+let targetTier = -1;
+for (const [tier, list] of byTier.entries()) {
+if (list.length >= 2 && tier > targetTier) {
+targetTier = tier;
+}
+}
+if (targetTier === -1) {
+this.showBoosterPopup('No matching pairs available for Automatic Merge.');
+return;
+}
+const [a, b] = byTier.get(targetTier);
+const newTier = targetTier + 1;
+const spec = getTierSpec(newTier);
+const mx = (a.x + b.x) * 0.5;
+const my = (a.y + b.y) * 0.5;
+const filtered = balls.filter(item => item.id !== a.id && item.id !== b.id);
+filtered.push({
+id: this.nextId++,
+tier: newTier,
+radius: spec.radius,
+x: mx,
+y: my,
+vx: 0,
+vy: -40,
+angle: 0,
+omega: 0,
+scale: 0.6,
+age: 0.3,
+merging: false
+});
+balls.length = 0;
+balls.push(...filtered);
+boosters.auto = Math.max(0, boosters.auto - 1);
+this.activeBooster = null;
+this.swapFirstId = null;
+if (isMulti && player) {
+player.score += spec.score;
+player.scoreEl.textContent = player.score;
+player.screenShake = 6;
+if (!this.isInfiniteMode() && newTier >= BALL_TIERS.length - 1) {
+this.declareMultiplayerWinner(player.name);
+}
+} else {
+this.addScore(spec.score, mx, my, spec.light);
+this.screenShake = 6;
+}
+if (this.isInfiniteMode() && newTier > (this.legendMaxTier || 10) - 2) {
+this.buildLegend(newTier);
+}
+this.spawnParticles(mx, my, spec.color, 18);
+this.sound.playMerge(newTier);
+this.updateBoosterUI();
+this.showToast(Auto merged two ${getTierSpec(targetTier).value}s into ${spec.value}!);
+}
+handleCanvasClick(clientX, clientY, targetPlayerIdx = null) {
+if (this.gameOver) return;
+if (this.isMultiMode()) {
+if (targetPlayerIdx !== this.activePlayerIndex) {
+this.showToast('Wait for your turn!');
+return;
+}
+const p = this.players[targetPlayerIdx];
+if (!p || p.eliminated || p.isComputer) return;
+const rect = p.canvas.getBoundingClientRect();
+const scaleX = rect.width ? LOGICAL_WIDTH / rect.width : 1;
+const scaleY = rect.height ? LOGICAL_HEIGHT / rect.height : 1;
+const x = (clientX - rect.left) * scaleX;
+const y = (clientY - rect.top) * scaleY;
+if (this.activeBooster) {
+this.applyBoosterAt(x, y, { player: p, balls: p.balls, boosters: p.boosters, isMulti: true });
+return;
+}
+const r = BALL_TIERS[p.currentTier].radius;
+p.aimX = Math.max(r + 4, Math.min(LOGICAL_WIDTH - r - 4, x));
+if (performance.now() - p.lastDropTime >= DROP_COOLDOWN) {
+this.dropBallForPlayer(p);
+this.advanceMultiplayerTurn();
+}
+return;
+}
+const rect = this.canvas.getBoundingClientRect();
+const scaleX = rect.width ? LOGICAL_WIDTH / rect.width : 1;
+const scaleY = rect.height ? LOGICAL_HEIGHT / rect.height : 1;
+const x = (clientX - rect.left) * scaleX;
+const y = (clientY - rect.top) * scaleY;
+if (this.activeBooster) {
+this.applyBoosterAt(x, y, { player: null, balls: this.balls, boosters: this.boosters, isMulti: false });
+return;
+}
+const r = BALL_TIERS[this.currentTier].radius;
+this.aimX = Math.max(r + 4, Math.min(LOGICAL_WIDTH - r - 4, x));
+if (performance.now() - this.lastDropTime >= DROP_COOLDOWN) {
+this.dropSingleBall();
+}
+}
+applyBoosterAt(x, y, ctx) {
+const { balls, boosters, player, isMulti } = ctx;
+let hit = null;
+let bestDist = Infinity;
+for (const b of balls) {
+const d = Math.hypot(b.x - x, b.y - y);
+if (d <= b.radius + 10 && d < bestDist) {
+bestDist = d;
+hit = b;
+}
+}
+if (!hit) {
+this.showToast('Tap directly on a block');
+return;
+}
+if (this.activeBooster === 'hammer') {
+const idx = balls.findIndex(b => b.id === hit.id);
+if (idx !== -1) balls.splice(idx, 1);
+boosters.hammer = Math.max(0, boosters.hammer - 1);
+this.activeBooster = null;
+this.spawnParticles(hit.x, hit.y, BALL_TIERS[hit.tier].color, 16);
+this.sound.playSmash();
+if (isMulti && player) player.screenShake = 6;
+else this.screenShake = 6;
+this.updateBoosterUI();
+} else if (this.activeBooster === 'double') {
+if (!this.isInfiniteMode() && hit.tier >= BALL_TIERS.length - 1) {
+this.showBoosterPopup('2048 cannot be doubled.');
+return;
+}
+hit.tier += 1;
+const doubledSpec = getTierSpec(hit.tier);
+hit.radius = doubledSpec.radius;
+hit.scale = 0.72;
+boosters.double = Math.max(0, boosters.double - 1);
+this.activeBooster = null;
+this.spawnParticles(hit.x, hit.y, doubledSpec.color, 16);
+this.sound.playDouble();
+if (this.isInfiniteMode() && hit.tier > (this.legendMaxTier || 10) - 2) {
+this.buildLegend(hit.tier);
+}
+this.updateBoosterUI();
+} else if (this.activeBooster === 'swap') {
+if (!this.swapFirstId) {
+this.swapFirstId = hit.id;
+this.updateBoosterUI();
+return;
+}
+if (this.swapFirstId === hit.id) {
+this.swapFirstId = null;
+this.updateBoosterUI();
+return;
+}
+const first = balls.find(b => b.id === this.swapFirstId);
+if (first) {
+const tx = first.x;
+const ty = first.y;
+first.x = hit.x;
+first.y = hit.y;
+hit.x = tx;
+hit.y = ty;
+first.vx = hit.vx = 0;
+first.vy = hit.vy = -30;
+}
+boosters.swap = Math.max(0, boosters.swap - 1);
+this.activeBooster = null;
+this.swapFirstId = null;
+this.sound.playSwap();
+this.updateBoosterUI();
+}
+}
+dropSingleBall() {
+const spec = BALL_TIERS[this.currentTier];
+const x = Math.max(spec.radius + 4, Math.min(LOGICAL_WIDTH - spec.radius - 4, this.aimX));
+const y = Math.max(spec.radius + 4, DANGER_LINE_Y - spec.radius * 1.1);
+this.balls.push({
+id: this.nextId++,
+tier: this.currentTier,
+radius: spec.radius,
+x,
+y,
+vx: 0,
+vy: 40,
+angle: 0,
+omega: 0,
+scale: 1,
+age: 0,
+merging: false
+});
+this.currentTier = this.nextTier;
+this.nextTier = this.randomDropTier();
+this.lastDropTime = performance.now();
+this.renderNextPreview();
+this.sound.playDrop();
+}
+dropBallForPlayer(player) {
+const spec = BALL_TIERS[player.currentTier];
+const x = Math.max(spec.radius + 4, Math.min(LOGICAL_WIDTH - spec.radius - 4, player.aimX));
+const y = Math.max(spec.radius + 4, DANGER_LINE_Y - spec.radius * 1.1);
+player.balls.push({
+id: this.nextId++,
+tier: player.currentTier,
+radius: spec.radius,
+x,
+y,
+vx: 0,
+vy: 40,
+angle: 0,
+omega: 0,
+scale: 1,
+age: 0,
+merging: false
+});
+player.currentTier = player.nextTier;
+player.nextTier = this.randomDropTier();
+player.lastDropTime = performance.now();
+this.renderNextPreview();
+this.sound.playDrop();
+}
+advanceMultiplayerTurn() {
+if (this.players.length === 0) return;
+this.activePlayerIndex = (this.activePlayerIndex + 1) % this.players.length;
+const active = this.players[this.activePlayerIndex];
+this.activePlayerLabel.textContent = active ? active.name : 'Player 1';
+this.activeBooster = null;
+this.swapFirstId = null;
+this.renderNextPreview();
+this.updateBoosterUI();
+this.highlightActivePlayerCard();
+}
+highlightActivePlayerCard() {
+this.players.forEach((p, idx) => {
+if (!p.cardEl) return;
+const active = idx === this.activePlayerIndex;
+p.cardEl.classList.toggle('border-sky-400', active);
+p.cardEl.classList.toggle('ring-2', active);
+p.cardEl.classList.toggle('ring-sky-400/60', active);
+});
+}
+declareMultiplayerWinner(name) {
+if (this.gameOver) return;
+this.gameOver = true;
+const winner = this.players.find(p => p.name === name);
+this.recordGameHistory({
+mode: this.mode,
+score: winner ? winner.score : 0,
+maxBlock: winner ? this.getMaxBlockValue(winner.balls) : 2048,
+outcome: 🏆 ${name} won
+});
+this.winnerNameText.textContent = ${name} reached 2048 first!;
+this.winnerModal.classList.remove('hidden');
+this.sound.playDouble();
+}
+initMultiplayerPlayers() {
+this.multiGridsGrid.innerHTML = '';
+this.players = [];
+this.activePlayerIndex = 0;
+for (let i = 0; i < this.playerCount; i++) {
+const rawName = (this.playerNames[i] || Player ${i + 1}).trim();
+const name = rawName || Player ${i + 1};
+const isComputer = rawName.toLowerCase() === 'computer';
+const card = document.createElement('div');
+card.className = 'arcade-panel rounded-2xl p-2.5 flex flex-col gap-2 border-2 border-slate-700/80';
+const header = document.createElement('div');
+header.className = 'flex items-center justify-between text-xs font-extrabold px-1';
+const scoreSpan = document.createElement('span');
+scoreSpan.className = 'text-amber-300';
+scoreSpan.textContent = '0';
+header.innerHTML = <span class="truncate text-white">${name}${isComputer ? ' 🤖' : ''}</span>;
+header.appendChild(scoreSpan);
+const box = document.createElement('div');
+box.className = 'game-box w-full overflow-hidden cursor-pointer';
+const canvas = document.createElement('canvas');
+canvas.width = LOGICAL_WIDTH;
+canvas.height = LOGICAL_HEIGHT;
+canvas.className = 'w-full h-full block';
+box.appendChild(canvas);
+const boosterBar = document.createElement('div');
+boosterBar.className = 'grid grid-cols-4 gap-1';
+const playerObj = {
+name,
+isComputer,
+cardEl: card,
+canvas,
+ctx: canvas.getContext('2d'),
+scoreEl: scoreSpan,
+boosterBar,
+balls: [],
+score: 0,
+aimX: LOGICAL_WIDTH / 2,
+currentTier: this.randomDropTier(),
+nextTier: this.randomDropTier(),
+lastDropTime: 0,
+screenShake: 0,
+eliminated: false,
+aiTimer: 0,
+boosters: { swap: 3, hammer: 3, double: 3, auto: 3 }
+};
+canvas.addEventListener('pointermove', (e) => {
+if (this.activePlayerIndex !== i || playerObj.isComputer || this.gameOver) return;
+const rect = canvas.getBoundingClientRect();
+const scaleX = rect.width ? LOGICAL_WIDTH / rect.width : 1;
+const x = (e.clientX - rect.left) * scaleX;
+const r = BALL_TIERS[playerObj.currentTier].radius;
+playerObj.aimX = Math.max(r + 4, Math.min(LOGICAL_WIDTH - r - 4, x));
+});
+canvas.addEventListener('click', (e) => {
+this.handleCanvasClick(e.clientX, e.clientY, i);
+});
+card.appendChild(header);
+card.appendChild(box);
+card.appendChild(boosterBar);
+this.multiGridsGrid.appendChild(card);
+this.players.push(playerObj);
+}
+this.renderMultiplayerBoosterBars();
+this.highlightActivePlayerCard();
+this.activePlayerLabel.textContent = this.players[0]?.name || 'Player 1';
+this.renderNextPreview();
+}
+renderMultiplayerBoosterBars() {
+this.players.forEach((p, idx) => {
+if (!p.boosterBar) return;
+const isTurn = idx === this.activePlayerIndex && !p.isComputer && !this.gameOver;
+const defs = [
+{ key: 'swap', icon: '🔄' },
+{ key: 'hammer', icon: '🔨' },
+{ key: 'double', icon: '✖️2️⃣' },
+{ key: 'auto', icon: '2️⃣➖2️⃣' }
+];
+p.boosterBar.innerHTML = '';
+defs.forEach(d => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.disabled = !isTurn;
+const active = isTurn && this.activeBooster === d.key;
+btn.className = btn-booster py-1.5 px-1 rounded-lg text-[10px] font-extrabold flex items-center justify-center gap-0.5 cursor-pointer ${active ? 'active' : ''};
+btn.textContent = ${d.icon} ${p.boosters[d.key]};
+btn.addEventListener('click', () => {
+if (!isTurn) {
+this.showToast('Wait for your turn!');
+return;
+}
+this.toggleBooster(d.key);
+});
+p.boosterBar.appendChild(btn);
+});
+});
+}
+setMode(mode) {
+this.mode = mode;
+this.activeBooster = null;
+this.swapFirstId = null;
+this.gameOver = false;
+this.gameOverOverlay.classList.add('hidden');
+this.winnerModal.classList.add('hidden');
+if (this.isMultiMode()) {
+this.mainContainer.classList.remove('max-w-[460px]');
+this.mainContainer.classList.add('max-w-[1120px]');
+this.headerSubtitle.textContent = mode === 'multiInfinite'
+? ∞ Infinite Multi (${this.playerCount}P) • Merge forever
+: Multiplayer (${this.playerCount}P) • First to 2048 wins;
+this.singleStatsBar.classList.add('hidden');
+this.multiStatsBar.classList.remove('hidden');
+this.singleBoardContainer.classList.add('hidden');
+this.multiBoardContainer.classList.remove('hidden');
+this.singleBoosterBar.classList.add('hidden');
+this.controlHint.textContent = mode === 'multiInfinite'
+? 'Take turns dropping on your own grid • No 2048 cap!'
+: 'Take turns dropping on your own grid • First to 2048 wins';
+this.initMultiplayerPlayers();
+} else {
+this.mainContainer.classList.remove('max-w-[1120px]');
+this.mainContainer.classList.add('max-w-[460px]');
+this.headerSubtitle.textContent = mode === 'infinite'
+? '∞ Infinite Mode • Merge forever'
+: '1P Single Player • Reach 2048';
+this.singleStatsBar.classList.remove('hidden');
+this.multiStatsBar.classList.add('hidden');
+this.singleBoardContainer.classList.remove('hidden');
+this.multiBoardContainer.classList.add('hidden');
+this.singleBoosterBar.classList.remove('hidden');
+this.controlHint.textContent = mode === 'infinite'
+? 'No 2048 cap! Game ends if blocks cross the danger line'
+: 'Drag or move to aim • Release or click to drop';
+this.balls = [];
+this.score = 0;
+this.dangerTimer = 0;
+this.boosters = { swap: 3, hammer: 3, double: 3, auto: 3 };
+this.updateScoreUI();
+this.updateBoosterUI();
+this.renderNextPreview();
+}
+this.buildLegend(BALL_TIERS.length - 1);
+}
+renderNextPreview() {
+const tier = this.isMultiMode()
+? (this.players[this.activePlayerIndex]?.nextTier ?? this.nextTier)
+: this.nextTier;
+const drawPreview = (ctx, canvas) => {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+drawBallShape(ctx, canvas.width / 2, canvas.height / 2, 17, tier, 0, 1);
+};
+drawPreview(this.nextCtx, this.nextCanvas);
+drawPreview(this.multiNextCtx, this.multiNextCanvas);
+}
+updateWheelUI() {
+this.wheelSpinsBadge.textContent = this.wheelSpins;
+this.wheelModalSpins.textContent = this.wheelSpins;
+if (this.wheelSegmentCountInput) {
+this.wheelSegmentCountInput.value = this.wheelSegments.length;
+}
+this.spinWheelBtn.disabled = this.wheelSpinning || this.wheelSpins <= 0;
+this.spinWheelBtn.classList.toggle('opacity-50', this.wheelSpins <= 0 && !this.wheelSpinning);
+this.drawWheel();
+}
+renderWheelEditor() {
+if (!this.wheelSegmentsEditor) return;
+this.wheelSegmentsEditor.innerHTML = '';
+const types = [
+{ value: 'double', text: '+1 Double' },
+{ value: 'swap', text: '+1 Swap' },
+{ value: 'auto', text: '+1 Auto' },
+{ value: 'hammer', text: '+1 Hammer' },
+{ value: 'block512', text: '512 Block' }
+];
+this.wheelSegments.forEach((seg, idx) => {
+const row = document.createElement('div');
+row.className = 'flex items-center gap-1.5';
+const labelInput = document.createElement('input');
+labelInput.type = 'text';
+labelInput.value = seg.label;
+labelInput.placeholder = Reward ${idx + 1};
+labelInput.className = 'flex-1 min-w-0 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-white focus:outline-none focus:border-amber-400';
+labelInput.addEventListener('input', (e) => {
+const val = e.target.value.trim() || Reward ${idx + 1};
+seg.label = val;
+seg.short = val.length > 9 ? ${val.slice(0, 8)}… : val;
+const match = val.match(/[+-]?\s*(\d+)/);
+seg.amount = match ? Math.max(1, parseInt(match[1], 10)) : 1;
+this.drawWheel();
+});
+const typeSelect = document.createElement('select');
+typeSelect.className = 'px-1.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200 focus:outline-none focus:border-amber-400';
+types.forEach(t => {
+const opt = document.createElement('option');
+opt.value = t.value;
+opt.textContent = t.text;
+if (seg.type === t.value) opt.selected = true;
+typeSelect.appendChild(opt);
+});
+typeSelect.addEventListener('change', (e) => {
+seg.type = e.target.value;
+});
+row.appendChild(labelInput);
+row.appendChild(typeSelect);
+this.wheelSegmentsEditor.appendChild(row);
+});
+}
+setWheelSegmentCount(count) {
+const clamped = Math.max(2, Math.min(10, parseInt(count, 10) || 5));
+const nextSegments = [];
+for (let i = 0; i < clamped; i++) {
+const existing = this.wheelSegments[i];
+const color = this.wheelPalette[i % this.wheelPalette.length];
+if (existing) {
+nextSegments.push({ ...existing, color });
+} else {
+const template = this.wheelSegments[i % this.wheelSegments.length];
+nextSegments.push({
+label: template ? template.label : '+1 Swap',
+short: template ? template.short : '+1 🔄',
+color,
+type: template ? template.type : 'swap'
+});
+}
+}
+this.wheelSegments = nextSegments;
+this.renderWheelEditor();
+this.updateWheelUI();
+}
+drawWheel() {
+const ctx = this.wheelCtx;
+const w = this.wheelCanvas.width;
+const h = this.wheelCanvas.height;
+const cx = w / 2;
+const cy = h / 2;
+const r = Math.min(cx, cy) - 4;
+const slice = (Math.PI * 2) / this.wheelSegments.length;
+ctx.clearRect(0, 0, w, h);
+this.wheelSegments.forEach((seg, i) => {
+const start = this.wheelAngle + i * slice;
+const end = start + slice;
+ctx.beginPath();
+ctx.moveTo(cx, cy);
+ctx.arc(cx, cy, r, start, end);
+ctx.closePath();
+ctx.fillStyle = seg.color;
+ctx.fill();
+ctx.lineWidth = 2;
+ctx.strokeStyle = 'rgba(15, 23, 42, 0.5)';
+ctx.stroke();
+ctx.save();
+ctx.translate(cx, cy);
+ctx.rotate(start + slice / 2);
+ctx.textAlign = 'right';
+ctx.fillStyle = '#ffffff';
+ctx.font = "900 12px 'Inter', sans-serif";
+ctx.fillText(seg.short, r - 12, 4);
+ctx.restore();
+});
+}
+spinWheel() {
+if (this.wheelSpinning) return;
+if (this.wheelSpins <= 0) {
+this.wheelResultText.textContent = 'No spins left! Merge 256+ for more.';
+this.updateWheelUI();
+return;
+}
+this.wheelSpins = Math.max(0, this.wheelSpins - 1);
+this.updateWheelUI();
+this.wheelSpinning = true;
+this.spinWheelBtn.disabled = true;
+this.wheelResultText.textContent = 'Spinning...';
+const count = this.wheelSegments.length;
+const slice = (Math.PI * 2) / count;
+const targetIndex = Math.floor(Math.random() * count);
+const extraSpins = 5 + Math.floor(Math.random() * 3);
+const targetAngle = extraSpins * Math.PI * 2 + (Math.PI * 1.5 - (targetIndex + 0.5) * slice);
+const startAngle = this.wheelAngle;
+const startTime = performance.now();
+const duration = 2600;
+const step = (now) => {
+const t = Math.min(1, (now - startTime) / duration);
+const ease = 1 - Math.pow(1 - t, 3);
+this.wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+this.drawWheel();
+if (t < 1) {
+requestAnimationFrame(step);
+} else {
+this.wheelSpinning = false;
+this.spinWheelBtn.disabled = false;
+this.applyWheelReward(this.wheelSegments[targetIndex]);
+}
+};
+requestAnimationFrame(step);
+}
+applyWheelReward(seg) {
+const ctx = this.getActiveContext();
+const boosters = ctx ? ctx.boosters : this.boosters;
+const balls = ctx ? ctx.balls : this.balls;
+if (seg.type === 'block512') {
+const spec = BALL_TIERS[8];
+const count = Math.max(1, seg.amount || 1);
+for (let i = 0; i < count; i++) {
+balls.push({
+id: this.nextId++,
+tier: 8,
+radius: spec.radius,
+x: LOGICAL_WIDTH / 2 + (Math.random() - 0.5) * 60,
+y: DANGER_LINE_Y + 30 + i * 6,
+vx: 0,
+vy: 30,
+angle: 0,
+omega: 0,
+scale: 0.5,
+age: 0.3,
+merging: false
+});
+}
+} else {
+const amount = Math.max(1, seg.amount || 1);
+boosters[seg.type] = (boosters[seg.type] || 0) + amount;
+}
+this.wheelResultText.textContent = Won: ${seg.label}!;
+this.sound.playDouble();
+this.updateBoosterUI();
+this.updateWheelUI();
+}
+renderPlayerNamesInputs() {
+this.playerNamesSection.innerHTML = '';
+for (let i = 0; i < this.playerCount; i++) {
+const input = document.createElement('input');
+input.type = 'text';
+input.value = this.playerNames[i] || Player ${i + 1};
+input.placeholder = Player ${i + 1} (or "computer");
+input.className = 'w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:border-sky-400';
+input.addEventListener('input', (e) => {
+this.playerNames[i] = e.target.value;
+});
+this.playerNamesSection.appendChild(input);
+}
+}
+bindEvents() {
+this.canvas.width = LOGICAL_WIDTH;
+this.canvas.height = LOGICAL_HEIGHT;
+const updateAim = (clientX) => {
+const rect = this.canvas.getBoundingClientRect();
+const scaleX = rect.width ? LOGICAL_WIDTH / rect.width : 1;
+const x = (clientX - rect.left) * scaleX;
+const r = BALL_TIERS[this.currentTier].radius;
+this.aimX = Math.max(r + 4, Math.min(LOGICAL_WIDTH - r - 4, x));
+};
+this.canvas.addEventListener('pointermove', (e) => updateAim(e.clientX));
+this.canvas.addEventListener('pointerdown', (e) => {
+this.pointerDown = true;
+updateAim(e.clientX);
+});
+this.canvas.addEventListener('click', (e) => {
+this.handleCanvasClick(e.clientX, e.clientY, null);
+});
+this.boosterBtns.swap.addEventListener('click', () => this.toggleBooster('swap'));
+this.boosterBtns.hammer.addEventListener('click', () => this.toggleBooster('hammer'));
+this.boosterBtns.double.addEventListener('click', () => this.toggleBooster('double'));
+this.boosterBtns.auto.addEventListener('click', () => this.toggleBooster('auto'));
+document.getElementById('closeBoosterPopupBtn').addEventListener('click', () => {
+this.boosterPopupModal.classList.add('hidden');
+});
+document.getElementById('muteBtn').addEventListener('click', (e) => {
+this.sound.muted = !this.sound.muted;
+e.currentTarget.textContent = this.sound.muted ? '🔇' : '🔊';
+});
+document.getElementById('zoomInBtn').addEventListener('click', () => {
+this.setZoom(this.zoomLevel + 0.1);
+});
+document.getElementById('zoomOutBtn').addEventListener('click', () => {
+this.setZoom(this.zoomLevel - 0.1);
+});
+window.addEventListener('resize', () => {
+const minZoom = 0.5;
+if (this.zoomLevel < minZoom) {
+this.setZoom(minZoom);
+}
+});
+const restartCurrent = () => {
+if (!this.gameOver) {
+if (this.isMultiMode()) {
+const hasProgress = this.players.some(p => (p.score || 0) > 0 || (p.balls && p.balls.length > 0));
+if (hasProgress) {
+const topPlayer = this.players.reduce((best, p) => (!best || p.score > best.score ? p : best), null);
+this.recordGameHistory({
+mode: this.mode,
+score: topPlayer ? topPlayer.score : 0,
+maxBlock: topPlayer ? this.getMaxBlockValue(topPlayer.balls) : 0,
+outcome: 'Restarted'
+});
+}
+} else if (this.score > 0 || this.balls.length > 0) {
+this.recordGameHistory({
+mode: this.mode,
+score: this.score,
+maxBlock: this.getMaxBlockValue(this.balls),
+outcome: 'Restarted'
+});
+}
+}
+this.setMode(this.mode);
+};
+document.getElementById('quickRestartBtn').addEventListener('click', restartCurrent);
+document.getElementById('restartBtn').addEventListener('click', restartCurrent);
+document.getElementById('winnerRestartBtn').addEventListener('click', restartCurrent);
+let draftMode = this.mode;
+const selectSingleBtn = document.getElementById('selectSingleModeBtn');
+const selectInfiniteBtn = document.getElementById('selectInfiniteModeBtn');
+const selectMultiBtn = document.getElementById('selectMultiModeBtn');
+const selectMultiInfiniteBtn = document.getElementById('selectMultiInfiniteModeBtn');
+const syncModeModal = () => {
+selectSingleBtn.classList.toggle('active', draftMode === 'single');
+selectInfiniteBtn.classList.toggle('active', draftMode === 'infinite');
+selectMultiBtn.classList.toggle('active', draftMode === 'multi');
+selectMultiInfiniteBtn.classList.toggle('active', draftMode === 'multiInfinite');
+this.playerCountSection.classList.toggle('hidden', draftMode !== 'multi' && draftMode !== 'multiInfinite');
+document.querySelectorAll('.player-count-btn').forEach(btn => {
+btn.classList.toggle('active', Number(btn.dataset.count) === this.playerCount);
+});
+this.renderPlayerNamesInputs();
+};
+document.getElementById('modeSetupBtn').addEventListener('click', () => {
+draftMode = this.mode;
+syncModeModal();
+this.modeModal.classList.remove('hidden');
+});
+document.getElementById('closeModeModalBtn').addEventListener('click', () => {
+this.modeModal.classList.add('hidden');
+});
+selectSingleBtn.addEventListener('click', () => {
+draftMode = 'single';
+syncModeModal();
+});
+selectInfiniteBtn.addEventListener('click', () => {
+draftMode = 'infinite';
+syncModeModal();
+});
+selectMultiBtn.addEventListener('click', () => {
+draftMode = 'multi';
+syncModeModal();
+});
+selectMultiInfiniteBtn.addEventListener('click', () => {
+draftMode = 'multiInfinite';
+syncModeModal();
+});
+document.querySelectorAll('.player-count-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+this.playerCount = Number(btn.dataset.count);
+syncModeModal();
+});
+});
+document.getElementById('startModeBtn').addEventListener('click', () => {
+this.modeModal.classList.add('hidden');
+this.setMode(draftMode);
+});
+document.getElementById('wheelBtn').addEventListener('click', () => {
+this.wheelResultText.textContent = '';
+this.renderWheelEditor();
+this.updateWheelUI();
+this.wheelModal.classList.remove('hidden');
+});
+document.getElementById('closeWheelModalBtn').addEventListener('click', () => {
+this.wheelModal.classList.add('hidden');
+});
+this.spinWheelBtn.addEventListener('click', () => this.spinWheel());
+this.wheelSegmentCountInput.addEventListener('change', (e) => {
+this.setWheelSegmentCount(e.target.value);
+});
+document.getElementById('historyBtn').addEventListener('click', () => {
+this.renderHistoryModal();
+this.historyModal.classList.remove('hidden');
+});
+const closeHistory = () => this.historyModal.classList.add('hidden');
+document.getElementById('closeHistoryModalBtn').addEventListener('click', closeHistory);
+document.getElementById('closeHistoryDoneBtn').addEventListener('click', closeHistory);
+document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+this.historyData = { cycleStart: Date.now(), games: [] };
+this.saveHistory();
+this.renderHistoryModal();
+});
+const closeHowToPlay = () => this.howToPlayModal.classList.add('hidden');
+document.getElementById('howToPlayBtn').addEventListener('click', () => {
+this.howToPlayModal.classList.remove('hidden');
+});
+document.getElementById('closeHowToPlayBtn').addEventListener('click', closeHowToPlay);
+document.getElementById('closeHowToPlayDoneBtn').addEventListener('click', closeHowToPlay);
+}
+stepPhysicsOnBalls(dt, ballList, stateObj, isMultiplayer = false) {
+const subDt = dt / SUBSTEPS;
+for (let s = 0; s < SUBSTEPS; s++) {
+for (const b of ballList) {
+b.vy += GRAVITY * subDt;
+b.x += b.vx * subDt;
+b.y += b.vy * subDt;
+b.angle += b.omega * subDt;
+b.vx *= 0.999;
+b.omega *= 0.992;
+if (b.x - b.radius < 0) {
+b.x = b.radius;
+b.vx = Math.abs(b.vx) * 0.35;
+b.omega *= 0.85;
+} else if (b.x + b.radius > LOGICAL_WIDTH) {
+b.x = LOGICAL_WIDTH - b.radius;
+b.vx = -Math.abs(b.vx) * 0.35;
+b.omega *= 0.85;
+}
+if (b.y + b.radius > LOGICAL_HEIGHT) {
+b.y = LOGICAL_HEIGHT - b.radius;
+b.vy = -Math.abs(b.vy) * 0.26;
+if (Math.abs(b.vy) < 18) b.vy = 0;
+b.vx *= 0.96;
+b.omega = b.vx / Math.max(10, b.radius);
+}
+}
+const merges = [];
+const n = ballList.length;
+for (let i = 0; i < n; i++) {
+const a = ballList[i];
+if (a.merging) continue;
+for (let j = i + 1; j < n; j++) {
+const b = ballList[j];
+if (b.merging) continue;
+const dx = b.x - a.x;
+const dy = b.y - a.y;
+const distSq = dx * dx + dy * dy;
+const minDist = a.radius + b.radius;
+if (distSq < minDist * minDist) {
+const canMerge = this.isInfiniteMode() || a.tier < BALL_TIERS.length - 1;
+if (a.tier === b.tier && canMerge) {
+a.merging = true;
+b.merging = true;
+merges.push([a, b]);
+continue;
+}
+const dist = Math.sqrt(distSq) || 0.0001;
+const nx = dx / dist;
+const ny = dy / dist;
+const overlap = minDist - dist;
+const massA = a.radius * a.radius;
+const massB = b.radius * b.radius;
+const totalMass = massA + massB;
+const ratioA = massB / totalMass;
+const ratioB = massA / totalMass;
+a.x -= nx * overlap * ratioA;
+a.y -= ny * overlap * ratioA;
+b.x += nx * overlap * ratioB;
+b.y += ny * overlap * ratioB;
+const rvx = b.vx - a.vx;
+const rvy = b.vy - a.vy;
+const velAlongNormal = rvx * nx + rvy * ny;
+if (velAlongNormal < 0) {
+const restitution = 0.22;
+const jImpulse = -(1 + restitution) * velAlongNormal / (1 / massA + 1 / massB);
+const ix = jImpulse * nx;
+const iy = jImpulse * ny;
+a.vx -= ix / massA;
+a.vy -= iy / massA;
+b.vx += ix / massB;
+b.vy += iy / massB;
+const tx = -ny;
+const ty = nx;
+const vt = rvx * tx + rvy * ty;
+const friction = 0.08 * jImpulse;
+a.vx += (friction * tx) / massA;
+a.vy += (friction * ty) / massA;
+b.vx -= (friction * tx) / massB;
+b.vy -= (friction * ty) / massB;
+a.omega += vt * 0.003;
+b.omega -= vt * 0.003;
+}
+}
+}
+}
+if (merges.length > 0) {
+const removeSet = new Set();
+for (const [a, b] of merges) {
+removeSet.add(a.id);
+removeSet.add(b.id);
+const newTier = a.tier + 1;
+const spec = getTierSpec(newTier);
+const mx = Math.max(spec.radius + 2, Math.min(LOGICAL_WIDTH - spec.radius - 2, (a.x + b.x) * 0.5));
+const my = Math.min(LOGICAL_HEIGHT - spec.radius, (a.y + b.y) * 0.5);
+ballList.push({
+id: this.nextId++,
+tier: newTier,
+radius: spec.radius,
+x: mx,
+y: my,
+vx: (a.vx + b.vx) * 0.3,
+vy: Math.min(a.vy, b.vy) * 0.3 - 55,
+angle: 0,
+omega: 0,
+scale: 0.52,
+age: 0.3,
+merging: false
+});
+if (isMultiplayer && stateObj) {
+stateObj.score += spec.score;
+stateObj.scoreEl.textContent = stateObj.score;
+if (!this.isInfiniteMode() && newTier >= BALL_TIERS.length - 1) {
+this.declareMultiplayerWinner(stateObj.name);
+}
+} else {
+this.addScore(spec.score, mx, my - spec.radius * 0.5, spec.light);
+}
+if (this.isInfiniteMode() && newTier > (this.legendMaxTier || 10) - 2) {
+this.buildLegend(newTier);
+}
+this.spawnParticles(mx, my, spec.color, 12 + newTier * 2);
+this.sound.playMerge(newTier);
+stateObj.screenShake = Math.min(10, 1.5 + newTier * 0.45);
+if (newTier >= 7) {
+const keys = ['swap', 'hammer', 'double', 'auto'];
+const bonus = keys[Math.floor(Math.random() * keys.length)];
+const rewardTarget = (isMultiplayer && stateObj) ? stateObj.boosters : this.boosters;
+rewardTarget[bonus]++;
+this.wheelSpins++;
+this.updateBoosterUI();
+this.updateWheelUI();
+const labels = {
+swap: '+1 Swap & 🛞!',
+hammer: '+1 Hammer & 🛞!',
+double: '+1 Double & 🛞!',
+auto: '+1 Auto & 🛞!'
+};
+this.floatingTexts.push({
+text: labels[bonus],
+x: mx,
+y: my - spec.radius * 0.9 - 18,
+vy: -45,
+life: 1.0,
+maxLife: 1.0,
+color: '#34d399'
+});
+}
+}
+const filtered = ballList.filter(item => !removeSet.has(item.id));
+ballList.length = 0;
+ballList.push(...filtered);
+}
+}
+let anyAbove = false;
+for (const b of ballList) {
+b.age += dt;
+if (b.scale < 1) {
+b.scale = Math.min(1, b.scale + dt * 4.5);
+}
+if (b.age > 1.2 && b.y - b.radius < DANGER_LINE_Y) {
+anyAbove = true;
+}
+}
+if (!isMultiplayer && stateObj === this) {
+if (anyAbove) {
+this.dangerTimer += dt;
+this.dangerBanner.classList.remove('hidden');
+this.dangerTimerText.textContent = Math.max(0, DANGER_TIMEOUT - this.dangerTimer).toFixed(1);
+if (this.dangerTimer >= DANGER_TIMEOUT) {
+this.triggerGameOver();
+}
+} else {
+this.dangerTimer = 0;
+this.dangerBanner.classList.add('hidden');
+}
+}
+}
+triggerGameOver() {
+if (this.gameOver) return;
+this.gameOver = true;
+this.recordGameHistory({
+mode: this.mode,
+score: this.score,
+maxBlock: this.getMaxBlockValue(this.balls),
+outcome: 'Game Over'
+});
+this.activeBooster = null;
+this.swapFirstId = null;
+this.updateBoosterUI();
+this.dangerBanner.classList.add('hidden');
+this.finalScoreEl.textContent = this.score;
+this.finalHighScoreEl.textContent = this.highScore;
+this.gameOverOverlay.classList.remove('hidden');
+this.sound.playGameOver();
+}
+stepMultiplayerAI(dt) {
+if (!this.isMultiMode() || this.gameOver || this.players.length === 0) return;
+const active = this.players[this.activePlayerIndex];
+if (!active || active.eliminated || !active.isComputer) return;
+active.aiTimer += dt;
+if (active.aiTimer < 0.85) return;
+active.aiTimer = 0;
+const match = active.balls.find(b => b.tier === active.currentTier);
+const r = BALL_TIERS[active.currentTier].radius;
+const targetX = match
+? match.x
+: (r + 8 + Math.random() * (LOGICAL_WIDTH - (r + 8) * 2));
+active.aimX = Math.max(r + 4, Math.min(LOGICAL_WIDTH - r - 4, targetX));
+this.dropBallForPlayer(active);
+this.advanceMultiplayerTurn();
+}
+stepPhysics(dt) {
+if (this.mode === 'single' || this.mode === 'infinite') {
+this.stepPhysicsOnBalls(dt, this.balls, this, false);
+} else {
+for (const p of this.players) {
+if (!p.eliminated) {
+this.stepPhysicsOnBalls(dt, p.balls, p, true);
+}
+}
+this.stepMultiplayerAI(dt);
+}
+}
+updateEffects(dt) {
+if (this.screenShake > 0) {
+this.screenShake = Math.max(0, this.screenShake - dt * 28);
+}
+for (let i = this.particles.length - 1; i >= 0; i--) {
+const p = this.particles[i];
+p.vy += 420 * dt;
+p.x += p.vx * dt;
+p.y += p.vy * dt;
+p.life -= dt;
+if (p.life <= 0) {
+this.particles.splice(i, 1);
+}
+}
+for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+const t = this.floatingTexts[i];
+t.y += t.vy * dt;
+t.life -= dt;
+if (t.life <= 0) {
+this.floatingTexts.splice(i, 1);
+}
+}
+for (const p of this.players) {
+if (p.screenShake > 0) {
+p.screenShake = Math.max(0, p.screenShake - dt * 28);
+}
+}
+}
+renderPlayerCanvas(ctx, balls, shakeAmount, aimX, currentTier, showAim, swapFirstId) {
+ctx.save();
+ctx.clearRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+if (shakeAmount > 0) {
+const sx = (Math.random() - 0.5) * shakeAmount * 1.4;
+const sy = (Math.random() - 0.5) * shakeAmount * 1.4;
+ctx.translate(sx, sy);
+}
+ctx.strokeStyle = 'rgba(148, 163, 184, 0.045)';
+ctx.lineWidth = 1;
+for (let gx = 60; gx < LOGICAL_WIDTH; gx += 60) {
+ctx.beginPath();
+ctx.moveTo(gx, 0);
+ctx.lineTo(gx, LOGICAL_HEIGHT);
+ctx.stroke();
+}
+ctx.save();
+ctx.setLineDash([8, 6]);
+ctx.lineWidth = 1.5;
+ctx.strokeStyle = 'rgba(248, 113, 113, 0.35)';
+ctx.beginPath();
+ctx.moveTo(0, DANGER_LINE_Y);
+ctx.lineTo(LOGICAL_WIDTH, DANGER_LINE_Y);
+ctx.stroke();
+ctx.restore();
+if (showAim) {
+const tierSpec = BALL_TIERS[currentTier] || BALL_TIERS[0];
+const r = tierSpec.radius;
+const ax = Math.max(r + 4, Math.min(LOGICAL_WIDTH - r - 4, aimX));
+const ay = Math.max(r + 4, DANGER_LINE_Y - r * 1.1);
+ctx.save();
+ctx.setLineDash([5, 6]);
+ctx.lineWidth = 1.5;
+ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)';
+ctx.beginPath();
+ctx.moveTo(ax, ay + r);
+ctx.lineTo(ax, LOGICAL_HEIGHT);
+ctx.stroke();
+ctx.restore();
+drawBallShape(ctx, ax, ay, r, currentTier, 0, 1);
+}
+for (const b of balls) {
+drawBallShape(ctx, b.x, b.y, b.radius, b.tier, b.angle, b.scale);
+if (this.activeBooster === 'swap' && swapFirstId === b.id) {
+ctx.save();
+ctx.beginPath();
+ctx.arc(b.x, b.y, b.radius + 5, 0, Math.PI * 2);
+ctx.lineWidth = 4;
+ctx.strokeStyle = '#facc15';
+ctx.shadowColor = '#f59e0b';
+ctx.shadowBlur = 16;
+ctx.stroke();
+ctx.restore();
+}
+}
+ctx.restore();
+}
+render() {
+if (this.mode === 'single' || this.mode === 'infinite') {
+const readyToDrop = !this.gameOver && !this.activeBooster && (performance.now() - this.lastDropTime >= DROP_COOLDOWN);
+this.renderPlayerCanvas(this.ctx, this.balls, this.screenShake, this.aimX, this.currentTier, readyToDrop, this.swapFirstId);
+const ctx = this.ctx;
+ctx.save();
+for (const p of this.particles) {
+const alpha = Math.max(0, p.life / p.maxLife);
+ctx.save();
+ctx.globalAlpha = alpha;
+ctx.fillStyle = p.color;
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.r * alpha, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+}
+for (const t of this.floatingTexts) {
+const alpha = Math.max(0, t.life / t.maxLife);
+ctx.save();
+ctx.globalAlpha = alpha;
+ctx.font = "900 18px 'Inter', sans-serif";
+ctx.textAlign = 'center';
+ctx.lineWidth = 4;
+ctx.strokeStyle = 'rgba(2, 6, 23, 0.85)';
+ctx.strokeText(t.text, t.x, t.y);
+ctx.fillStyle = t.color;
+ctx.fillText(t.text, t.x, t.y);
+ctx.restore();
+}
+ctx.restore();
+} else {
+this.players.forEach((p, idx) => {
+const isActive = idx === this.activePlayerIndex && !this.gameOver && !p.eliminated;
+const readyToDrop = isActive && !this.activeBooster && (performance.now() - p.lastDropTime >= DROP_COOLDOWN);
+this.renderPlayerCanvas(p.ctx, p.balls, p.screenShake, p.aimX, p.currentTier, readyToDrop, isActive ? this.swapFirstId : null);
+});
+}
+}
+startLoop() {
+const tick = (now) => {
+const dt = Math.min(0.033, (now - this.lastFrameTime) / 1000);
+this.lastFrameTime = now;
+if (!this.gameOver) {
+this.stepPhysics(dt);
+}
+this.updateEffects(dt);
+this.render();
+requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+}
+}
+window.addEventListener('DOMContentLoaded', () => {
+new NumberDropGame();
+});
+</script>
+</body>
+</html>
